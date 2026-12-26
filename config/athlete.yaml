@@ -1,0 +1,7 @@
+level: beginner
+goal: all
+session_minutes_min: 30
+session_minutes_max: 45
+readiness_rules:
+  min_sleep_hours: 6.5
+  max_calf_soreness_for_incline: 2

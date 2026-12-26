@@ -1,0 +1,32 @@
+id: day-1-strength-balance
+title: Strength, Balance & Control
+duration_minutes: 40
+blocks:
+  - name: goblet_squat
+    sets: 3
+    reps_min: 8
+    reps_max: 12
+    rest_seconds: 90
+  - name: lat_pulldown
+    sets: 3
+    reps_min: 10
+    reps_max: 12
+    rest_seconds: 75
+  - name: romanian_deadlift
+    sets: 3
+    reps_min: 8
+    reps_max: 10
+    rest_seconds: 90
+  - name: single_leg_balance_reach
+    sets: 3
+    hold_seconds_per_side: 30
+    rest_seconds: 45
+  - name: low_box_jump
+    sets: 3
+    reps_min: 3
+    reps_max: 5
+    rest_seconds: 90
+  - name: tall_plank_hold
+    sets: 3
+    hold_seconds: 30
+    rest_seconds: 45

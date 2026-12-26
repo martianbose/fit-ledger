@@ -1,0 +1,34 @@
+name: Validate Workout Logs
+
+on:
+  push:
+    paths:
+      - "logs/*.yaml"
+      - "routines/*.yaml"
+  pull_request:
+    paths:
+      - "logs/*.yaml"
+      - "routines/*.yaml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Check YAML syntax and required log keys
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+
+          required = {"date", "routine_id", "mode", "entries"}
+          for path in Path("logs").glob("*.yaml"):
+              data = yaml.safe_load(path.read_text(encoding="utf-8"))
+              missing = required - set(data or {})
+              assert not missing, f"{path} missing keys: {missing}"
+          print("All logs valid.")
+          PY

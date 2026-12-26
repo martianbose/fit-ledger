@@ -1,0 +1,15 @@
+date: 2026-12-26
+routine_id: day-1-strength-balance
+mode: lift
+sleep_hours: 7.5
+calf_soreness: 1
+session_rpe: 6.5
+entries:
+  - exercise: goblet_squat
+    sets_completed: 3
+    reps: [10, 10, 9]
+    load_kg: 16
+  - exercise: lat_pulldown
+    sets_completed: 3
+    reps: [12, 11, 10]
+    load_kg: 35
