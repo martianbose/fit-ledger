@@ -19,16 +19,38 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - name: Check YAML syntax and required log keys
+      - name: Validate routine IDs, log schema, and value bounds
         run: |
           python - <<'PY'
           from pathlib import Path
           import yaml
 
+          routine_ids = set()
+          for rpath in Path("routines").glob("*.yaml"):
+              rdata = yaml.safe_load(rpath.read_text(encoding="utf-8")) or {}
+              assert "id" in rdata and isinstance(rdata["id"], str), f"{rpath} missing string id"
+              routine_ids.add(rdata["id"])
+
           required = {"date", "routine_id", "mode", "entries"}
           for path in Path("logs").glob("*.yaml"):
               data = yaml.safe_load(path.read_text(encoding="utf-8"))
-              missing = required - set(data or {})
+              assert isinstance(data, dict), f"{path} must be a mapping"
+              missing = required - set(data)
               assert not missing, f"{path} missing keys: {missing}"
-          print("All logs valid.")
+              assert data["routine_id"] in routine_ids, f"{path} unknown routine_id: {data['routine_id']}"
+              assert isinstance(data["entries"], list) and len(data["entries"]) > 0, f"{path} entries must be non-empty"
+
+              if "session_rpe" in data and data["session_rpe"] is not None:
+                  rpe = data["session_rpe"]
+                  assert isinstance(rpe, (int, float)) and 0 <= rpe <= 10, f"{path} invalid session_rpe: {rpe}"
+
+              if "sleep_hours" in data and data["sleep_hours"] is not None:
+                  sleep = data["sleep_hours"]
+                  assert isinstance(sleep, (int, float)) and 0 <= sleep <= 24, f"{path} invalid sleep_hours: {sleep}"
+
+              if "calf_soreness" in data and data["calf_soreness"] is not None:
+                  sore = data["calf_soreness"]
+                  assert isinstance(sore, (int, float)) and 0 <= sore <= 10, f"{path} invalid calf_soreness: {sore}"
+
+          print(f"Validated {len(list(Path('logs').glob('*.yaml')))} log(s) against {len(routine_ids)} routine(s).")
           PY

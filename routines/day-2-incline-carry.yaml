@@ -1,0 +1,16 @@
+id: day-2-incline-carry
+title: Incline Walk, Farmer Carry & Balance
+duration_minutes: 40
+blocks:
+  - name: incline_treadmill_walk
+    duration_minutes: 25
+    incline_target: moderate_no_rail_grip
+    pace_rule: steady_breathing
+  - name: farmer_carry
+    sets: 3
+    hold_seconds: 40
+    rest_seconds: 60
+  - name: single_leg_balance_reach
+    sets: 3
+    hold_seconds_per_side: 30
+    rest_seconds: 45

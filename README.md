@@ -1,5 +1,7 @@
 # fit-ledger
 
+[![Validate Workout Logs](https://github.com/martianbose/fit-ledger/actions/workflows/validate-logs.yml/badge.svg)](https://github.com/martianbose/fit-ledger/actions/workflows/validate-logs.yml)
+
 Personal GitHub-tracked workout and conditioning ledger built around 30–45 minute sessions covering strength, balance, power, agility, and incline walking.
 
 ## Structure
@@ -29,4 +31,11 @@ flowchart LR
     LOG -->|push / PR| CI
     RTN -->|push / PR| CI
     CI --> GH(["GitHub Actions"])
+```
+## Sample Output
+
+```text
+Latest log: 2026-12-26.yaml (RPE 6.5)
+- goblet_squat: keep 16 kg and push toward 12 reps/set
+- lat_pulldown: keep 35 kg and push toward 12 reps/set
 ```

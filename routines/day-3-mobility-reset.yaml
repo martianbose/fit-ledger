@@ -1,0 +1,11 @@
+id: day-3-mobility-reset
+title: Mobility Reset & Low-Strain Conditioning
+duration_minutes: 30
+blocks:
+  - name: foam_roll_calves_quads_upper_back
+    duration_minutes: 10
+  - name: ankle_hip_mobility_flow
+    duration_minutes: 10
+  - name: easy_incline_walk_or_recovery_spin
+    duration_minutes: 10
+    max_rpe: 4
